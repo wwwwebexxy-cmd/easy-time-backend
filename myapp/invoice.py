@@ -21,13 +21,13 @@ from .sku import resolve_order_item_sku
 
 VAT_RATE = Decimal("0.05")
 PAGE_WIDTH, BASE_PAGE_HEIGHT = portrait((216 * mm, 303 * mm))
-INK = HexColor("#111111")
-MUTED = HexColor("#424242")
-ORANGE = HexColor("#ff9000")
-SLATE = HexColor("#4f6973")
-LIGHT_ORANGE = HexColor("#fff4e5")
-TABLE_LINE = HexColor("#222222")
-LIFE_LINE_LOGO_PATH = Path(__file__).with_name("assets") / "lifeline-medical-supplies-logo.jpeg"
+INK = HexColor("#3B2115")
+MUTED = HexColor("#6D5040")
+ORANGE = HexColor("#A64F1C")
+SLATE = HexColor("#6D5040")
+LIGHT_ORANGE = HexColor("#F3E7D8")
+TABLE_LINE = HexColor("#E2D0BD")
+EASY_TIME_LOGO_PATH = Path(__file__).with_name("assets") / "easy-time-wordmark.png"
 MARGIN = 48
 CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2
 
@@ -48,11 +48,11 @@ def _money_text(value):
 
 
 def _invoice_number(order):
-    return f"INV-LL26-{order.pk:04d}"
+    return f"INV-ET26-{order.pk:04d}"
 
 
 def _order_number(order):
-    return f"LL26/{order.pk:04d}"
+    return f"ET26/{order.pk:04d}"
 
 
 def _full_name(order):
@@ -85,11 +85,11 @@ def _address_lines(address):
 
 
 def _draw_logo(pdf, x, y, scale=1):
-    if LIFE_LINE_LOGO_PATH.is_file():
-        image = ImageReader(str(LIFE_LINE_LOGO_PATH))
+    if EASY_TIME_LOGO_PATH.is_file():
+        image = ImageReader(str(EASY_TIME_LOGO_PATH))
         image_width, image_height = image.getSize()
-        # The supplied Lifeline wordmark is a wide image. Fit it inside the
-        # invoice header without cropping the medical-supplies descriptor.
+        # The Easy Time wordmark is a wide image. Fit it inside the
+        # invoice header without cropping the brand descriptor.
         box_width = 145 * scale
         box_height = 46 * scale
         image_scale = min(box_width / image_width, box_height / image_height)
@@ -117,10 +117,10 @@ def _draw_logo(pdf, x, y, scale=1):
     pdf.rect(x + 15 * scale, y + 42 * scale, 17 * scale, 7 * scale, fill=1, stroke=0)
     pdf.setFillColor(SLATE)
     pdf.setFont("Helvetica-Bold", 19 * scale)
-    pdf.drawString(x + 3 * scale, y + 22 * scale, "Lifeline")
+    pdf.drawString(x + 3 * scale, y + 22 * scale, "Easy Time")
     pdf.setFillColor(ORANGE)
     pdf.setFont("Helvetica", 6 * scale)
-    pdf.drawRightString(x + 73 * scale, y + 13 * scale, "Medical Supplies")
+    pdf.drawRightString(x + 73 * scale, y + 13 * scale, "Curtains & Blinds")
     pdf.restoreState()
 
 
@@ -352,9 +352,9 @@ def _draw_summary(pdf, order, page_height, rows):
     pdf.setFillColor(MUTED)
     pdf.setFont("Helvetica", 7.2)
     method = _clean(order.get_payment_method_display() if hasattr(order, "get_payment_method_display") else order.payment_method)
-    brand_name = _clean(getattr(settings, "BRAND_NAME", "Lifeline Medical Supplies"), "Lifeline Medical Supplies")
-    brand_phone = _clean(getattr(settings, "BRAND_PHONE", "+971 56 263 7379"), "+971 56 263 7379")
-    site_url = _clean(getattr(settings, "SITE_URL", "https://www.lifelinemedsup.com"), "https://www.lifelinemedsup.com")
+    brand_name = _clean(getattr(settings, "BRAND_NAME", "Easy Time Curtains & Blinds"), "Easy Time Curtains & Blinds")
+    brand_phone = _clean(getattr(settings, "BRAND_PHONE", "+971 52 355 7002"), "+971 52 355 7002")
+    site_url = _clean(getattr(settings, "SITE_URL", "http://localhost:5173"), "http://localhost:5173")
     pdf.drawString(left_x, note_y, f"This invoice amount has been paid by {method}")
     pdf.drawString(left_x, note_y - 19, f"Thank you for shopping with {brand_name}.")
     pdf.drawString(left_x, note_y - 42, "If you have any questions regarding this invoice or the goods")
@@ -406,7 +406,7 @@ def _draw_social_icon(pdf, platform, x, y, size):
     elif platform == "snapchat":
         pdf.setFillColor(HexColor("#fffc00"))
         pdf.circle(x + size / 2, y + size / 2, size * 0.31, fill=1, stroke=0)
-        pdf.setFillColor(HexColor("#111111"))
+        pdf.setFillColor(HexColor("#3B2115"))
         pdf.setFont("Helvetica-Bold", 7)
         pdf.drawCentredString(x + size / 2, y + 4.5, "S")
 
@@ -428,8 +428,8 @@ def _draw_footer(pdf, page_height):
 
     pdf.setFillColor(HexColor("#303047"))
     pdf.setFont("Helvetica", 8)
-    brand_name = _clean(getattr(settings, "BRAND_NAME", "Lifeline Medical Supplies"), "Lifeline Medical Supplies")
-    site_url = _clean(getattr(settings, "SITE_URL", "https://www.lifelinemedsup.com"), "https://www.lifelinemedsup.com")
+    brand_name = _clean(getattr(settings, "BRAND_NAME", "Easy Time Curtains & Blinds"), "Easy Time Curtains & Blinds")
+    site_url = _clean(getattr(settings, "SITE_URL", "http://localhost:5173"), "http://localhost:5173")
     pdf.drawCentredString(center, y - 22, f"Visit {brand_name} online: {site_url}")
 
 
@@ -454,7 +454,7 @@ def render_tax_invoice(order):
     pdf.setFillColor(INK)
     pdf.setFont("Helvetica-Bold", 20)
     pdf.drawString(MARGIN, top - 18, "Tax Invoice")
-    seller_name = getattr(settings, "INVOICE_SELLER_NAME", "Lifeline Medical Supplies")
+    seller_name = getattr(settings, "INVOICE_SELLER_NAME", "Easy Time Curtains & Blinds")
     seller_lines = [
         seller_name,
         getattr(settings, "INVOICE_SELLER_ADDRESS", ""),
@@ -475,7 +475,7 @@ def render_tax_invoice(order):
     invoice_date = localtime(order.created_at).strftime("%d.%m.%Y") if order.created_at else "-"
     left_y = top - 177
     _draw_label_value(pdf, "Tax Invoice Number", _invoice_number(order), MARGIN, left_y, MARGIN + 125)
-    brand_short_name = _clean(getattr(settings, "BRAND_SHORT_NAME", "Lifeline"), "Lifeline")
+    brand_short_name = _clean(getattr(settings, "BRAND_SHORT_NAME", "Easy Time"), "Easy Time")
     _draw_label_value(pdf, f"{brand_short_name} Order Number", _order_number(order), MARGIN, left_y - 17, MARGIN + 125)
     _draw_label_value(pdf, "Invoice Date", invoice_date, MARGIN, left_y - 34, MARGIN + 125)
     _draw_label_value(pdf, "Due Date", invoice_date, MARGIN, left_y - 51, MARGIN + 125)

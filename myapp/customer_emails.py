@@ -22,7 +22,7 @@ from .sku import resolve_order_item_sku
 
 logger = logging.getLogger(__name__)
 
-EMAIL_LOGO_PATH = Path(__file__).with_name("assets") / "lifeline-medical-supplies-logo.jpeg"
+EMAIL_LOGO_PATH = Path(__file__).with_name("assets") / "easy-time-wordmark.png"
 SOCIAL_LINKS = ()
 
 
@@ -32,19 +32,19 @@ def _brand_value(name, fallback):
 
 
 def _brand_name():
-    return _brand_value("BRAND_NAME", "Lifeline Medical Supplies")
+    return _brand_value("BRAND_NAME", "Easy Time Curtains & Blinds")
 
 
 def _brand_short_name():
-    return _brand_value("BRAND_SHORT_NAME", "Lifeline")
+    return _brand_value("BRAND_SHORT_NAME", "Easy Time")
 
 
 def _brand_support_email():
-    return _brand_value("BRAND_SUPPORT_EMAIL", "lifeandline@gmail.com")
+    return _brand_value("BRAND_SUPPORT_EMAIL", "easyhometex@gmail.com")
 
 
 def _brand_phone():
-    return _brand_value("BRAND_PHONE", "+971 56 263 7379")
+    return _brand_value("BRAND_PHONE", "+971 52 355 7002")
 
 
 def _brand_country():
@@ -52,7 +52,7 @@ def _brand_country():
 
 
 def _brand_tagline():
-    return _brand_value("BRAND_TAGLINE", "Medical Supplies")
+    return _brand_value("BRAND_TAGLINE", "Made to measure, made for your home")
 
 
 def _site_url(path=""):
@@ -273,14 +273,14 @@ def _email_shell(title, content):
     brand_tagline = escape(_brand_tagline())
     support_email = escape(_brand_support_email())
     return f"""
-    <div style=\"margin:0;background:#f8faf8;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;color:#304a54\">
+    <div style=\"margin:0;background:#FCF7F0;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;color:#3B2115\">
       <table role=\"presentation\" style=\"width:100%;max-width:680px;margin:0 auto;background:#fff;border:1px solid #e2e8e4;border-radius:14px;border-collapse:separate;overflow:hidden\">
         <tr><td style=\"padding:24px 30px;border-bottom:1px solid #e2e8e4\">
           <div style=\"font-size:28px;font-weight:800;letter-spacing:-1px;color:#4f6973\">{brand_name}</div>
-          <div style=\"margin-top:3px;color:#ff9000;font-size:11px;font-style:italic\">{brand_tagline}</div>
+          <div style=\"margin-top:3px;color:#A64F1C;font-size:11px;font-style:italic\">{brand_tagline}</div>
         </td></tr>
         <tr><td style=\"padding:30px\"><h1 style=\"margin:0 0 18px;color:#111;font-size:26px\">{title}</h1>{content}</td></tr>
-        <tr><td style=\"padding:18px 30px;background:#fafcfa;border-top:1px solid #e2e8e4;color:#71858d;font-size:12px\">Need help? Email <a href=\"mailto:{support_email}\" style=\"color:#d97f00\">{support_email}</a>.</td></tr>
+        <tr><td style=\"padding:18px 30px;background:#fafcfa;border-top:1px solid #e2e8e4;color:#6D5040;font-size:12px\">Need help? Email <a href=\"mailto:{support_email}\" style=\"color:#d97f00\">{support_email}</a>.</td></tr>
       </table>
     </div>
     """
@@ -364,18 +364,18 @@ def _welcome_gift_html(assignments):
         entries.append(
             f"""
             <div style=\"padding:12px 0;border-top:1px dashed #f0bd68\">
-              <div style=\"font-size:24px;line-height:1.15;color:#17364b;font-weight:800;letter-spacing:.3px\">{escape(assignment.code)}</div>
-              <div style=\"margin-top:5px;color:#304a54;font-size:15px;line-height:1.45\"><strong>{escape(discount)}</strong> on your first eligible order.</div>
-              <div style=\"margin-top:4px;color:#71858d;font-size:12px;line-height:1.45\">Valid on: {escape(scope)}</div>
-              <div style=\"margin-top:3px;color:#71858d;font-size:12px;line-height:1.45\">Valid until: {escape(valid_until)}</div>
+              <div style=\"font-size:24px;line-height:1.15;color:#3B2115;font-weight:800;letter-spacing:.3px\">{escape(assignment.code)}</div>
+              <div style=\"margin-top:5px;color:#3B2115;font-size:15px;line-height:1.45\"><strong>{escape(discount)}</strong> on your first eligible order.</div>
+              <div style=\"margin-top:4px;color:#6D5040;font-size:12px;line-height:1.45\">Valid on: {escape(scope)}</div>
+              <div style=\"margin-top:3px;color:#6D5040;font-size:12px;line-height:1.45\">Valid until: {escape(valid_until)}</div>
             </div>
             """
         )
     return f"""
       <div style=\"margin:26px 0;padding:18px 20px;border:1px dashed #e79a27;border-radius:8px;background:#fffaf0\">
-        <div style=\"margin-bottom:4px;font-size:12px;color:#a46a13;font-weight:800;letter-spacing:1.2px\">YOUR WELCOME GIFT</div>
+        <div style=\"margin-bottom:4px;font-size:12px;color:#7B3515;font-weight:800;letter-spacing:1.2px\">YOUR WELCOME GIFT</div>
         {''.join(entries)}
-        <div style=\"margin-top:8px;color:#71858d;font-size:12px;line-height:1.45\">Use the code at checkout while the campaign is active.</div>
+        <div style=\"margin-top:8px;color:#6D5040;font-size:12px;line-height:1.45\">Use the code at checkout while the campaign is active.</div>
       </div>
     """
 
@@ -424,9 +424,9 @@ def _registration_email_html(name, gift_html):
           }}
         </style>
       </head>
-      <body style=\"margin:0;padding:0;background:#f4f0e6;font-family:Arial,Helvetica,sans-serif;color:#304a54\">
-        <div class=\"life-line-email-shell\" style=\"padding:28px 12px;background:#f4f0e6\">
-          <table role=\"presentation\" class=\"life-line-email-card\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%;max-width:620px;margin:0 auto;background:#ffffff;border-top:4px solid #ff9000;border-radius:8px;overflow:hidden\">
+      <body style=\"margin:0;padding:0;background:#F3E7D8;font-family:Arial,Helvetica,sans-serif;color:#3B2115\">
+        <div class=\"life-line-email-shell\" style=\"padding:28px 12px;background:#F3E7D8\">
+          <table role=\"presentation\" class=\"life-line-email-card\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%;max-width:620px;margin:0 auto;background:#ffffff;border-top:4px solid #A64F1C;border-radius:8px;overflow:hidden\">
             <tr>
               <td style=\"padding:28px 30px 18px;text-align:right\">
                 <a href=\"{site_url}\" style=\"text-decoration:none\"><img src=\"cid:life-line-logo\" width=\"165\" alt=\"{brand_name} logo\" style=\"display:inline-block;width:165px;max-width:70%;height:auto;border:0\"></a>
@@ -435,23 +435,23 @@ def _registration_email_html(name, gift_html):
             <tr>
               <td class=\"life-line-email-body\" style=\"padding:8px 50px 34px\">
                 <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">
-                  <tr><td style=\"font-size:12px;line-height:1.4;color:#ff9000;font-weight:800;letter-spacing:.8px\">WELCOME TO <span style=\"color:#38586a\">{brand_name}</span> <a href=\"{escape(_site_url('/login'))}\" style=\"display:inline-block;margin-left:8px;padding:4px 8px;border:1px solid #f0c276;border-radius:12px;color:#a46a13;font-size:10px;text-decoration:none;letter-spacing:0\">Login to your account</a></td></tr>
-                  <tr><td style=\"padding-top:26px;font-size:28px;line-height:1.15;color:#17364b;font-weight:800\">One last step, {escape(name)}.</td></tr>
-                  <tr><td style=\"padding-top:14px;font-size:15px;line-height:1.65;color:#61717b\">Thanks for creating your {brand_name} account. Your account is active and ready to shop quality medical supplies.</td></tr>
-                  <tr><td style=\"padding-top:22px\"><a href=\"{site_url}\" style=\"display:inline-block;padding:13px 18px;border-radius:5px;background:#38586a;color:#ffffff;font-size:12px;font-weight:800;letter-spacing:.5px;text-decoration:none\">START SHOPPING</a></td></tr>
+                  <tr><td style=\"font-size:12px;line-height:1.4;color:#A64F1C;font-weight:800;letter-spacing:.8px\">WELCOME TO <span style=\"color:#3B2115\">{brand_name}</span> <a href=\"{escape(_site_url('/login'))}\" style=\"display:inline-block;margin-left:8px;padding:4px 8px;border:1px solid #f0c276;border-radius:12px;color:#7B3515;font-size:10px;text-decoration:none;letter-spacing:0\">Login to your account</a></td></tr>
+                  <tr><td style=\"padding-top:26px;font-size:28px;line-height:1.15;color:#3B2115;font-weight:800\">One last step, {escape(name)}.</td></tr>
+                  <tr><td style=\"padding-top:14px;font-size:15px;line-height:1.65;color:#6D5040\">Thanks for creating your {brand_name} account. Your account is active and ready to shop curtains, blinds and interior collections.</td></tr>
+                  <tr><td style=\"padding-top:22px\"><a href=\"{site_url}\" style=\"display:inline-block;padding:13px 18px;border-radius:5px;background:#3B2115;color:#ffffff;font-size:12px;font-weight:800;letter-spacing:.5px;text-decoration:none\">START SHOPPING</a></td></tr>
                   {f'<tr><td>{gift_html}</td></tr>' if gift_html else ''}
-                  <tr><td style=\"padding-top:20px;font-size:12px;line-height:1.55;color:#71858d\">You can manage your account, orders and saved products any time from My Account.</td></tr>
+                  <tr><td style=\"padding-top:20px;font-size:12px;line-height:1.55;color:#6D5040\">You can manage your account, orders and saved products any time from My Account.</td></tr>
                   <tr><td style=\"padding-top:28px\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr>
-                    <td class=\"life-line-feature-cell\" width=\"33.33%\" valign=\"top\" style=\"padding-right:12px\"><span style=\"display:block;width:22px;height:22px;background:#ff9000\"></span><strong style=\"display:block;padding-top:9px;font-size:13px;color:#304a54\">Fast delivery</strong><span style=\"display:block;padding-top:4px;font-size:11px;line-height:1.45;color:#71858d\">Tracked shipping straight to your door.</span></td>
-                    <td class=\"life-line-feature-cell\" width=\"33.33%\" valign=\"top\" style=\"padding:0 6px\"><span style=\"display:block;width:22px;height:22px;background:#ff9000\"></span><strong style=\"display:block;padding-top:9px;font-size:13px;color:#304a54\">Easy returns</strong><span style=\"display:block;padding-top:4px;font-size:11px;line-height:1.45;color:#71858d\">Changed your mind? No stress.</span></td>
-                    <td class=\"life-line-feature-cell\" width=\"33.33%\" valign=\"top\" style=\"padding-left:12px\"><span style=\"display:block;width:22px;height:22px;background:#ff9000\"></span><strong style=\"display:block;padding-top:9px;font-size:13px;color:#304a54\">Member offers</strong><span style=\"display:block;padding-top:4px;font-size:11px;line-height:1.45;color:#71858d\">First to know about new drops.</span></td>
+                    <td class=\"life-line-feature-cell\" width=\"33.33%\" valign=\"top\" style=\"padding-right:12px\"><span style=\"display:block;width:22px;height:22px;background:#A64F1C\"></span><strong style=\"display:block;padding-top:9px;font-size:13px;color:#3B2115\">Made to measure</strong><span style=\"display:block;padding-top:4px;font-size:11px;line-height:1.45;color:#6D5040\">Careful measurements for a tailored fit.</span></td>
+                    <td class=\"life-line-feature-cell\" width=\"33.33%\" valign=\"top\" style=\"padding:0 6px\"><span style=\"display:block;width:22px;height:22px;background:#A64F1C\"></span><strong style=\"display:block;padding-top:9px;font-size:13px;color:#3B2115\">Professional installation</strong><span style=\"display:block;padding-top:4px;font-size:11px;line-height:1.45;color:#6D5040\">Careful fitting for a polished finish.</span></td>
+                    <td class=\"life-line-feature-cell\" width=\"33.33%\" valign=\"top\" style=\"padding-left:12px\"><span style=\"display:block;width:22px;height:22px;background:#A64F1C\"></span><strong style=\"display:block;padding-top:9px;font-size:13px;color:#3B2115\">Free home visit</strong><span style=\"display:block;padding-top:4px;font-size:11px;line-height:1.45;color:#6D5040\">Plan your space with our team.</span></td>
                   </tr></table></td></tr>
                 </table>
               </td>
             </tr>
-            <tr><td style=\"padding:0 50px\"><div style=\"height:1px;background:#e8eceb\"></div></td></tr>
-            <tr><td style=\"padding:22px 50px 26px;text-align:center;font-size:11px;line-height:1.55;color:#71858d\">Didn’t you create this account? You can safely ignore this email — nothing will happen without your confirmation.</td></tr>
-            <tr><td style=\"padding:22px 30px 24px;background:#38586a;text-align:center\"><div style=\"color:#ff9000;font-size:13px;font-weight:800;letter-spacing:1.3px\">THANK YOU FOR SHOPPING</div><div style=\"padding-top:14px;font-size:11px\"><a href=\"{escape(_site_url('/contact'))}\" style=\"color:#ffffff;text-decoration:none\">Help Centre</a><span style=\"color:#ffb65a;padding:0 5px\">|</span><a href=\"{escape(_site_url('/contact'))}\" style=\"color:#ffffff;text-decoration:none\">Returns</a><span style=\"color:#ffb65a;padding:0 5px\">|</span><a href=\"{escape(_site_url('/profile'))}\" style=\"color:#ffffff;text-decoration:none\">My Account</a><span style=\"color:#ffb65a;padding:0 5px\">|</span><a href=\"{escape(_site_url('/about'))}\" style=\"color:#ffffff;text-decoration:none\">Terms</a></div><div style=\"padding-top:12px;color:#d8e0e3;font-size:11px\">{brand_name} · {brand_country} · <a href=\"{site_url}\" style=\"color:#ffffff;text-decoration:none\">Visit our website</a></div><div style=\"padding-top:6px;color:#d8e0e3;font-size:11px\">Questions? Email <a href=\"mailto:{brand_support_email}\" style=\"color:#ffffff;text-decoration:none\">{brand_support_email}</a> or call {brand_phone}</div><div style=\"padding-top:13px;color:#b9c8ce;font-size:10px\">You’re receiving this email because an account was created at {brand_name}.</div></td></tr>
+            <tr><td style=\"padding:0 50px\"><div style=\"height:1px;background:#E2D0BD\"></div></td></tr>
+            <tr><td style=\"padding:22px 50px 26px;text-align:center;font-size:11px;line-height:1.55;color:#6D5040\">Didn’t you create this account? You can safely ignore this email — nothing will happen without your confirmation.</td></tr>
+            <tr><td style=\"padding:22px 30px 24px;background:#3B2115;text-align:center\"><div style=\"color:#A64F1C;font-size:13px;font-weight:800;letter-spacing:1.3px\">THANK YOU FOR SHOPPING</div><div style=\"padding-top:14px;font-size:11px\"><a href=\"{escape(_site_url('/contact'))}\" style=\"color:#ffffff;text-decoration:none\">Help Centre</a><span style=\"color:#C8903C;padding:0 5px\">|</span><a href=\"{escape(_site_url('/contact'))}\" style=\"color:#ffffff;text-decoration:none\">Returns</a><span style=\"color:#C8903C;padding:0 5px\">|</span><a href=\"{escape(_site_url('/profile'))}\" style=\"color:#ffffff;text-decoration:none\">My Account</a><span style=\"color:#C8903C;padding:0 5px\">|</span><a href=\"{escape(_site_url('/about'))}\" style=\"color:#ffffff;text-decoration:none\">Terms</a></div><div style=\"padding-top:12px;color:#E2D0BD;font-size:11px\">{brand_name} · {brand_country} · <a href=\"{site_url}\" style=\"color:#ffffff;text-decoration:none\">Visit our website</a></div><div style=\"padding-top:6px;color:#E2D0BD;font-size:11px\">Questions? Email <a href=\"mailto:{brand_support_email}\" style=\"color:#ffffff;text-decoration:none\">{brand_support_email}</a> or call {brand_phone}</div><div style=\"padding-top:13px;color:#E2D0BD;font-size:10px\">You’re receiving this email because an account was created at {brand_name}.</div></td></tr>
           </table>
           <div style=\"padding:16px 0 4px;text-align:center\">{_social_links_html()}</div>
         </div>
@@ -487,7 +487,7 @@ def send_registration_email(user_id):
         subject = f"Welcome to {_brand_name()} — your account is ready"
         text_body = (
             f"Welcome to {_brand_name()}, {name}.\n\n"
-            "Your account is active and ready to shop quality medical supplies.\n"
+            "Your account is active and ready to shop curtains, blinds and interior collections.\n"
             f"{gift_text}\n"
             f"Start shopping: {_site_url('/')}\n"
         )
@@ -536,22 +536,22 @@ def _order_item_rows_html(items, image_cids):
             )
         else:
             visual = (
-                '<div aria-hidden="true" style="width:58px;height:58px;background:#f4f0e6;'
+                '<div aria-hidden="true" style="width:58px;height:58px;background:#F3E7D8;'
                 'border-radius:4px"></div>'
             )
         rows.append(
             f'''<tr>
-              <td style="padding:10px 8px 10px 0;border-bottom:1px solid #e7e0d3;width:68px;vertical-align:middle">{visual}</td>
-              <td style="padding:10px 8px;border-bottom:1px solid #e7e0d3;vertical-align:middle">
-                <div style="font-size:15px;line-height:1.35;color:#304a54;font-weight:700">{product_name}</div>
-                <div style="padding-top:3px;font-size:11px;line-height:1.45;color:#71858d">{metadata}</div>
+              <td style="padding:10px 8px 10px 0;border-bottom:1px solid #E2D0BD;width:68px;vertical-align:middle">{visual}</td>
+              <td style="padding:10px 8px;border-bottom:1px solid #E2D0BD;vertical-align:middle">
+                <div style="font-size:15px;line-height:1.35;color:#3B2115;font-weight:700">{product_name}</div>
+                <div style="padding-top:3px;font-size:11px;line-height:1.45;color:#6D5040">{metadata}</div>
               </td>
-              <td style="padding:10px 0;text-align:right;border-bottom:1px solid #e7e0d3;white-space:nowrap;vertical-align:middle;font-size:14px;color:#304a54">{escape(_money(item.total_price))}</td>
+              <td style="padding:10px 0;text-align:right;border-bottom:1px solid #E2D0BD;white-space:nowrap;vertical-align:middle;font-size:14px;color:#3B2115">{escape(_money(item.total_price))}</td>
             </tr>'''
         )
     return "".join(rows) or (
-        '<tr><td colspan="3" style="padding:14px 0;border-bottom:1px solid #e7e0d3;'
-        'font-size:13px;color:#71858d">Your order is being prepared.</td></tr>'
+        '<tr><td colspan="3" style="padding:14px 0;border-bottom:1px solid #E2D0BD;'
+        'font-size:13px;color:#6D5040">Your order is being prepared.</td></tr>'
     )
 
 
@@ -575,7 +575,7 @@ def _order_confirmation_email_html(
     discount_row = ""
     if totals["has_discount"]:
         discount_row = f'''
-          <tr><td style="padding:6px 0;text-align:left;color:#71858d">Discount</td><td style="padding:6px 0;text-align:right;color:#ff9000">- {escape(totals["discount"])}</td></tr>'''
+          <tr><td style="padding:6px 0;text-align:left;color:#6D5040">Discount</td><td style="padding:6px 0;text-align:right;color:#A64F1C">- {escape(totals["discount"])}</td></tr>'''
 
     return f'''
     <!doctype html>
@@ -590,7 +590,7 @@ def _order_confirmation_email_html(
             .life-line-email-card {{ width: 100% !important; }}
             .life-line-email-body {{ padding: 34px 20px 28px !important; }}
             .life-line-email-header {{ padding: 24px 20px 16px !important; }}
-            .life-line-meta-cell {{ display: block !important; width: 100% !important; border-right: 0 !important; border-bottom: 1px solid #e7e0d3 !important; }}
+            .life-line-meta-cell {{ display: block !important; width: 100% !important; border-right: 0 !important; border-bottom: 1px solid #E2D0BD !important; }}
             .life-line-meta-cell:last-child {{ border-bottom: 0 !important; }}
             .life-line-info-cell {{ display: block !important; width: 100% !important; padding: 12px 0 0 !important; }}
             .life-line-info-cell + .life-line-info-cell {{ padding-top: 22px !important; }}
@@ -598,47 +598,47 @@ def _order_confirmation_email_html(
           }}
         </style>
       </head>
-      <body style="margin:0;padding:0;background:#f4f0e6;font-family:Arial,Helvetica,sans-serif;color:#304a54">
-        <div class="life-line-email-shell" style="padding:28px 12px;background:#f4f0e6">
-          <table role="presentation" class="life-line-email-card" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;margin:0 auto;background:#ffffff;border-top:4px solid #ff9000;border-radius:8px;overflow:hidden">
+      <body style="margin:0;padding:0;background:#F3E7D8;font-family:Arial,Helvetica,sans-serif;color:#3B2115">
+        <div class="life-line-email-shell" style="padding:28px 12px;background:#F3E7D8">
+          <table role="presentation" class="life-line-email-card" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;margin:0 auto;background:#ffffff;border-top:4px solid #A64F1C;border-radius:8px;overflow:hidden">
             <tr><td class="life-line-email-header" style="padding:28px 30px 18px;text-align:right;background:#fffaf0">
               <a href="{site_url}" style="text-decoration:none"><img src="cid:life-line-logo" width="165" alt="{brand_name} logo" style="display:inline-block;width:165px;max-width:70%;height:auto;border:0"></a>
             </td></tr>
             <tr><td class="life-line-email-body" style="padding:66px 48px 58px">
-              <div style="font-size:12px;line-height:1.4;color:#ff9000;font-weight:800;letter-spacing:4px">ORDER CONFIRMED <span style="display:inline-block;width:21px;height:21px;line-height:21px;margin-left:3px;border-radius:50%;background:#ff9000;color:#17364b;text-align:center;font-size:14px;letter-spacing:0">✓</span></div>
-              <h1 style="margin:62px 0 10px;font-size:28px;line-height:1.15;color:#38586a;letter-spacing:-.4px">Thank you, {escape(name)}.</h1>
-              <p style="margin:0;font-size:15px;line-height:1.65;color:#71858d">We&apos;ve received your order and we&apos;re getting it ready. You&apos;ll get another email with tracking details as soon as it ships.</p>
+              <div style="font-size:12px;line-height:1.4;color:#A64F1C;font-weight:800;letter-spacing:4px">ORDER CONFIRMED <span style="display:inline-block;width:21px;height:21px;line-height:21px;margin-left:3px;border-radius:50%;background:#A64F1C;color:#3B2115;text-align:center;font-size:14px;letter-spacing:0">✓</span></div>
+              <h1 style="margin:62px 0 10px;font-size:28px;line-height:1.15;color:#3B2115;letter-spacing:-.4px">Thank you, {escape(name)}.</h1>
+              <p style="margin:0;font-size:15px;line-height:1.65;color:#6D5040">We&apos;ve received your order and we&apos;re getting it ready. You&apos;ll get another email with tracking details as soon as it ships.</p>
 
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;border-top:2px solid #ff9000;background:#fffaf0">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;border-top:2px solid #A64F1C;background:#fffaf0">
                 <tr>
-                  <td class="life-line-meta-cell" width="33.33%" style="padding:17px 8px;text-align:center;border-right:1px solid #e7e0d3"><div style="font-size:10px;line-height:1.4;color:#71858d;font-weight:800;letter-spacing:2px">ORDER NO.</div><div style="padding-top:7px;font-size:15px;color:#38586a;font-weight:800">#{escape(number)}</div></td>
-                  <td class="life-line-meta-cell" width="33.33%" style="padding:17px 8px;text-align:center;border-right:1px solid #e7e0d3"><div style="font-size:10px;line-height:1.4;color:#71858d;font-weight:800;letter-spacing:2px">ORDER DATE</div><div style="padding-top:7px;font-size:15px;color:#38586a;font-weight:800">{escape(localtime(order.created_at).strftime("%d %b %Y"))}</div></td>
-                  <td class="life-line-meta-cell" width="33.33%" style="padding:17px 8px;text-align:center"><div style="font-size:10px;line-height:1.4;color:#71858d;font-weight:800;letter-spacing:2px">ARRIVES</div><div style="padding-top:7px;font-size:15px;color:#38586a;font-weight:800">{arrival}</div></td>
+                  <td class="life-line-meta-cell" width="33.33%" style="padding:17px 8px;text-align:center;border-right:1px solid #E2D0BD"><div style="font-size:10px;line-height:1.4;color:#6D5040;font-weight:800;letter-spacing:2px">ORDER NO.</div><div style="padding-top:7px;font-size:15px;color:#3B2115;font-weight:800">#{escape(number)}</div></td>
+                  <td class="life-line-meta-cell" width="33.33%" style="padding:17px 8px;text-align:center;border-right:1px solid #E2D0BD"><div style="font-size:10px;line-height:1.4;color:#6D5040;font-weight:800;letter-spacing:2px">ORDER DATE</div><div style="padding-top:7px;font-size:15px;color:#3B2115;font-weight:800">{escape(localtime(order.created_at).strftime("%d %b %Y"))}</div></td>
+                  <td class="life-line-meta-cell" width="33.33%" style="padding:17px 8px;text-align:center"><div style="font-size:10px;line-height:1.4;color:#6D5040;font-weight:800;letter-spacing:2px">ARRIVES</div><div style="padding-top:7px;font-size:15px;color:#3B2115;font-weight:800">{arrival}</div></td>
                 </tr>
               </table>
 
-              <div style="padding-top:44px;font-size:12px;line-height:1.4;color:#38586a;font-weight:800;letter-spacing:3px;border-bottom:2px solid #38586a;padding-bottom:7px">YOUR ITEMS</div>
+              <div style="padding-top:44px;font-size:12px;line-height:1.4;color:#3B2115;font-weight:800;letter-spacing:3px;border-bottom:2px solid #3B2115;padding-bottom:7px">YOUR ITEMS</div>
               <table role="presentation" class="life-line-items-table" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{_order_item_rows_html(items, image_cids)}</table>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:340px;margin:24px 0 0 auto;font-size:14px">
-                <tr><td style="padding:6px 0;text-align:left;color:#71858d">Subtotal</td><td style="padding:6px 0;text-align:right;color:#304a54">{escape(totals["subtotal"])}</td></tr>
+                <tr><td style="padding:6px 0;text-align:left;color:#6D5040">Subtotal</td><td style="padding:6px 0;text-align:right;color:#3B2115">{escape(totals["subtotal"])}</td></tr>
                 {discount_row}
-                <tr><td style="padding:6px 0;text-align:left;color:#71858d">Shipping</td><td style="padding:6px 0;text-align:right;color:#304a54">{escape(totals["shipping"])}</td></tr>
-                <tr><td style="padding:6px 0;text-align:left;color:#71858d">VAT (5%)</td><td style="padding:6px 0;text-align:right;color:#304a54">{escape(totals["vat"])}</td></tr>
-                <tr><td colspan="2" style="padding-top:4px;border-bottom:1px solid #e7e0d3"></td></tr>
-                <tr><td style="padding:18px 0 0;text-align:left;color:#38586a;font-size:12px;font-weight:800;letter-spacing:3px">TOTAL</td><td style="padding:14px 0 0;text-align:right;color:#38586a;font-size:25px;font-weight:800">{escape(totals["total"])}</td></tr>
+                <tr><td style="padding:6px 0;text-align:left;color:#6D5040">Shipping</td><td style="padding:6px 0;text-align:right;color:#3B2115">{escape(totals["shipping"])}</td></tr>
+                <tr><td style="padding:6px 0;text-align:left;color:#6D5040">VAT (5%)</td><td style="padding:6px 0;text-align:right;color:#3B2115">{escape(totals["vat"])}</td></tr>
+                <tr><td colspan="2" style="padding-top:4px;border-bottom:1px solid #E2D0BD"></td></tr>
+                <tr><td style="padding:18px 0 0;text-align:left;color:#3B2115;font-size:12px;font-weight:800;letter-spacing:3px">TOTAL</td><td style="padding:14px 0 0;text-align:right;color:#3B2115;font-size:25px;font-weight:800">{escape(totals["total"])}</td></tr>
               </table>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:38px">
                 <tr>
-                  <td class="life-line-info-cell" width="50%" valign="top" style="padding-right:14px"><div style="font-size:12px;color:#38586a;font-weight:800;letter-spacing:3px">SHIPPING TO</div><div style="padding-top:10px;font-size:14px;line-height:1.65;color:#304a54">{address_lines}</div></td>
-                  <td class="life-line-info-cell" width="50%" valign="top" style="padding-left:14px"><div style="font-size:12px;color:#38586a;font-weight:800;letter-spacing:3px">PAYMENT</div><div style="padding-top:10px;font-size:14px;line-height:1.65;color:#304a54">{payment_lines}</div></td>
+                  <td class="life-line-info-cell" width="50%" valign="top" style="padding-right:14px"><div style="font-size:12px;color:#3B2115;font-weight:800;letter-spacing:3px">SHIPPING TO</div><div style="padding-top:10px;font-size:14px;line-height:1.65;color:#3B2115">{address_lines}</div></td>
+                  <td class="life-line-info-cell" width="50%" valign="top" style="padding-left:14px"><div style="font-size:12px;color:#3B2115;font-weight:800;letter-spacing:3px">PAYMENT</div><div style="padding-top:10px;font-size:14px;line-height:1.65;color:#3B2115">{payment_lines}</div></td>
                 </tr>
               </table>
 
               <div style="padding-top:48px;text-align:center"><a href="{order_url}" style="display:inline-block;padding:11px 15px;border-radius:18px;background:#7891a0;color:#ffffff;font-size:12px;font-weight:800;text-decoration:none">VIEW MY ORDER <span style="font-size:18px;line-height:10px;vertical-align:-1px">→</span></a></div>
             </td></tr>
-            <tr><td style="padding:40px 30px 44px;background:#38586a;text-align:center"><div style="color:#ff9000;font-size:13px;font-weight:800;letter-spacing:3px">THANK YOU FOR SHOPPING</div><div style="padding-top:20px;font-size:12px"><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Help Centre</a><span style="color:#ffb65a;padding:0 5px">|</span><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Returns</a><span style="color:#ffb65a;padding:0 5px">|</span><a href="{escape(_site_url('/profile'))}" style="color:#ffffff;text-decoration:none">My Account</a><span style="color:#ffb65a;padding:0 5px">|</span><a href="{escape(_site_url('/about'))}" style="color:#ffffff;text-decoration:none">Terms</a></div><div style="padding-top:18px;color:#d8e0e3;font-size:11px">{brand_name} · {brand_country} · <a href="{site_url}" style="color:#ffffff;text-decoration:none">Visit our website</a></div><div style="padding-top:7px;color:#d8e0e3;font-size:11px">Questions? Email <a href="mailto:{brand_support_email}" style="color:#ffffff;text-decoration:none">{brand_support_email}</a> or call {brand_phone}</div><div style="padding-top:14px;color:#b9c8ce;font-size:10px">You&apos;re receiving this email because you placed an order at {brand_name}.</div></td></tr>
+            <tr><td style="padding:40px 30px 44px;background:#3B2115;text-align:center"><div style="color:#A64F1C;font-size:13px;font-weight:800;letter-spacing:3px">THANK YOU FOR SHOPPING</div><div style="padding-top:20px;font-size:12px"><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Help Centre</a><span style="color:#C8903C;padding:0 5px">|</span><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Returns</a><span style="color:#C8903C;padding:0 5px">|</span><a href="{escape(_site_url('/profile'))}" style="color:#ffffff;text-decoration:none">My Account</a><span style="color:#C8903C;padding:0 5px">|</span><a href="{escape(_site_url('/about'))}" style="color:#ffffff;text-decoration:none">Terms</a></div><div style="padding-top:18px;color:#E2D0BD;font-size:11px">{brand_name} · {brand_country} · <a href="{site_url}" style="color:#ffffff;text-decoration:none">Visit our website</a></div><div style="padding-top:7px;color:#E2D0BD;font-size:11px">Questions? Email <a href="mailto:{brand_support_email}" style="color:#ffffff;text-decoration:none">{brand_support_email}</a> or call {brand_phone}</div><div style="padding-top:14px;color:#E2D0BD;font-size:10px">You&apos;re receiving this email because you placed an order at {brand_name}.</div></td></tr>
           </table>
           <div style="padding:16px 0 4px;text-align:center">{_social_links_html()}</div>
         </div>
@@ -692,15 +692,15 @@ def _invoice_item_rows_html(items):
         metadata = escape(_order_item_meta(item))
         rows.append(
             f'''<tr>
-              <td style="padding:13px 12px;border-bottom:1px solid #e7e0d3;vertical-align:middle"><div style="font-size:14px;line-height:1.35;color:#304a54;font-weight:700">{product_name}</div><div style="padding-top:3px;font-size:11px;line-height:1.45;color:#71858d">{metadata}</div></td>
-              <td style="padding:13px 8px;text-align:center;border-bottom:1px solid #e7e0d3;vertical-align:middle;font-size:13px;color:#304a54">{item.quantity}</td>
-              <td style="padding:13px 8px;text-align:right;border-bottom:1px solid #e7e0d3;vertical-align:middle;font-size:13px;color:#304a54;white-space:nowrap">{escape(_money(item.price))}</td>
-              <td style="padding:13px 12px 13px 8px;text-align:right;border-bottom:1px solid #e7e0d3;vertical-align:middle;font-size:13px;color:#304a54;font-weight:700;white-space:nowrap">{escape(_money(item.total_price))}</td>
+              <td style="padding:13px 12px;border-bottom:1px solid #E2D0BD;vertical-align:middle"><div style="font-size:14px;line-height:1.35;color:#3B2115;font-weight:700">{product_name}</div><div style="padding-top:3px;font-size:11px;line-height:1.45;color:#6D5040">{metadata}</div></td>
+              <td style="padding:13px 8px;text-align:center;border-bottom:1px solid #E2D0BD;vertical-align:middle;font-size:13px;color:#3B2115">{item.quantity}</td>
+              <td style="padding:13px 8px;text-align:right;border-bottom:1px solid #E2D0BD;vertical-align:middle;font-size:13px;color:#3B2115;white-space:nowrap">{escape(_money(item.price))}</td>
+              <td style="padding:13px 12px 13px 8px;text-align:right;border-bottom:1px solid #E2D0BD;vertical-align:middle;font-size:13px;color:#3B2115;font-weight:700;white-space:nowrap">{escape(_money(item.total_price))}</td>
             </tr>'''
         )
     return "".join(rows) or (
-        '<tr><td colspan="4" style="padding:14px 12px;border-bottom:1px solid #e7e0d3;'
-        'font-size:13px;color:#71858d">Your order items are being prepared.</td></tr>'
+        '<tr><td colspan="4" style="padding:14px 12px;border-bottom:1px solid #E2D0BD;'
+        'font-size:13px;color:#6D5040">Your order items are being prepared.</td></tr>'
     )
 
 
@@ -732,13 +732,13 @@ def _invoice_email_html(order, name, invoice_number, items):
     discount_row = ""
     if totals["has_discount"]:
         discount_row = f'''
-          <tr><td style="padding:6px 0;text-align:left;color:#71858d">{discount_label}</td><td style="padding:6px 0;text-align:right;color:#ff9000">- {escape(totals["discount"])}</td></tr>'''
+          <tr><td style="padding:6px 0;text-align:left;color:#6D5040">{discount_label}</td><td style="padding:6px 0;text-align:right;color:#A64F1C">- {escape(totals["discount"])}</td></tr>'''
     steps = _invoice_status_steps(order)
     step_cells = []
     for index, (label, detail) in enumerate(steps):
-        active_color = "#ff9000" if index == 0 or (index == 1 and order.status in {"Processing", "Shipped", "Delivered"}) or (index == 2 and order.status in {"Shipped", "Delivered"}) or (index == 3 and order.status == "Delivered") else "#e7e0d3"
+        active_color = "#A64F1C" if index == 0 or (index == 1 and order.status in {"Processing", "Shipped", "Delivered"}) or (index == 2 and order.status in {"Shipped", "Delivered"}) or (index == 3 and order.status == "Delivered") else "#E2D0BD"
         step_cells.append(
-            f'''<td width="25%" style="padding:0 3px;text-align:center;vertical-align:top"><div style="height:5px;background:{active_color}"></div><div style="padding-top:10px;font-size:11px;line-height:1.35;color:#304a54">{escape(label)}</div><div style="font-size:10px;line-height:1.35;color:#71858d">{escape(detail)}</div></td>'''
+            f'''<td width="25%" style="padding:0 3px;text-align:center;vertical-align:top"><div style="height:5px;background:{active_color}"></div><div style="padding-top:10px;font-size:11px;line-height:1.35;color:#3B2115">{escape(label)}</div><div style="font-size:10px;line-height:1.35;color:#6D5040">{escape(detail)}</div></td>'''
         )
     return f'''
     <!doctype html>
@@ -763,47 +763,47 @@ def _invoice_email_html(order, name, invoice_number, items):
           }}
         </style>
       </head>
-      <body style="margin:0;padding:0;background:#f4f0e6;font-family:Arial,Helvetica,sans-serif;color:#304a54">
-        <div class="life-line-email-shell" style="padding:28px 12px;background:#f4f0e6">
-          <table role="presentation" class="life-line-email-card" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;margin:0 auto;background:#ffffff;border-top:4px solid #ff9000;border-radius:8px;overflow:hidden">
+      <body style="margin:0;padding:0;background:#F3E7D8;font-family:Arial,Helvetica,sans-serif;color:#3B2115">
+        <div class="life-line-email-shell" style="padding:28px 12px;background:#F3E7D8">
+          <table role="presentation" class="life-line-email-card" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;margin:0 auto;background:#ffffff;border-top:4px solid #A64F1C;border-radius:8px;overflow:hidden">
             <tr><td class="invoice-header" style="padding:28px 30px 22px;text-align:left;background:#fffaf0">
               <a href="{site_url}" style="text-decoration:none"><img src="cid:life-line-logo" width="185" alt="{brand_name} logo" style="display:block;width:185px;max-width:80%;height:auto;border:0"></a>
             </td></tr>
-            <tr><td class="invoice-band" style="padding:24px 36px;background:#38586a;color:#ffffff">
+            <tr><td class="invoice-band" style="padding:24px 36px;background:#3B2115;color:#ffffff">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-                <td width="58%" valign="middle"><div style="font-family:Georgia,serif;font-size:28px;line-height:1.1;letter-spacing:2px;color:#ffffff">INVOICE</div><div style="padding-top:8px;font-size:12px;letter-spacing:1px;color:#d8e0e3">#{escape(invoice_number)}</div></td>
-                <td width="42%" valign="middle" style="text-align:right"><div style="display:inline-block;padding:8px 11px;border-radius:9px;background:#c8d5df;color:#38586a;font-size:22px;line-height:1;font-weight:800;letter-spacing:1px"><span style="display:inline-block;width:25px;height:25px;line-height:25px;margin-right:4px;border-radius:50%;background:#00a51a;color:#ffffff;text-align:center;font-size:18px;vertical-align:2px">✓</span>PAID</div><div style="padding-top:9px;font-size:11px;color:#d8e0e3">Issued {escape(invoice_date)}</div></td>
+                <td width="58%" valign="middle"><div style="font-family:Georgia,serif;font-size:28px;line-height:1.1;letter-spacing:2px;color:#ffffff">INVOICE</div><div style="padding-top:8px;font-size:12px;letter-spacing:1px;color:#E2D0BD">#{escape(invoice_number)}</div></td>
+                <td width="42%" valign="middle" style="text-align:right"><div style="display:inline-block;padding:8px 11px;border-radius:9px;background:#c8d5df;color:#3B2115;font-size:22px;line-height:1;font-weight:800;letter-spacing:1px"><span style="display:inline-block;width:25px;height:25px;line-height:25px;margin-right:4px;border-radius:50%;background:#00a51a;color:#ffffff;text-align:center;font-size:18px;vertical-align:2px">✓</span>PAID</div><div style="padding-top:9px;font-size:11px;color:#E2D0BD">Issued {escape(invoice_date)}</div></td>
               </tr></table>
             </td></tr>
             <tr><td class="invoice-body" style="padding:50px 38px 34px">
-               <h1 style="margin:0 0 9px;font-size:24px;line-height:1.2;color:#38586a;letter-spacing:-.3px">Hi {escape(name)}, your order is being prepared.</h1>
-              <p style="margin:0;font-size:15px;line-height:1.6;color:#71858d">Thank you for shopping with {brand_name}. Your payment has been received and your order is being prepared. Your invoice is below - a PDF copy is attached for your records.</p>
+               <h1 style="margin:0 0 9px;font-size:24px;line-height:1.2;color:#3B2115;letter-spacing:-.3px">Hi {escape(name)}, your order is being prepared.</h1>
+              <p style="margin:0;font-size:15px;line-height:1.6;color:#6D5040">Thank you for shopping with {brand_name}. Your payment has been received and your order is being prepared. Your invoice is below - a PDF copy is attached for your records.</p>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px"><tr>
-                <td class="invoice-half" width="50%" valign="top" style="padding-right:18px"><div style="font-size:11px;color:#38586a;font-weight:800;letter-spacing:2px"><span style="display:inline-block;width:10px;height:19px;margin-right:8px;background:#ff9000;vertical-align:-5px"></span>BILLED TO</div><div style="padding-top:15px;font-size:13px;line-height:1.6;color:#304a54">{customer_lines}</div></td>
-                <td class="invoice-half" width="50%" valign="top" style="padding-left:18px"><div style="font-size:11px;color:#38586a;font-weight:800;letter-spacing:2px"><span style="display:inline-block;width:10px;height:19px;margin-right:8px;background:#ff9000;vertical-align:-5px"></span>ORDER DETAILS</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;font-size:13px;line-height:1.75"><tr><td style="color:#71858d">Order no.</td><td style="text-align:right;color:#304a54;font-weight:700">#{escape(invoice_number)}</td></tr><tr><td style="color:#71858d">Order date</td><td style="text-align:right;color:#304a54">{escape(invoice_date)}</td></tr><tr><td style="color:#71858d">Payment</td><td style="text-align:right;color:#304a54">{payment_text}</td></tr><tr><td style="color:#71858d">Shipping</td><td style="text-align:right;color:#304a54">{shipping_text}</td></tr></table></td>
+                <td class="invoice-half" width="50%" valign="top" style="padding-right:18px"><div style="font-size:11px;color:#3B2115;font-weight:800;letter-spacing:2px"><span style="display:inline-block;width:10px;height:19px;margin-right:8px;background:#A64F1C;vertical-align:-5px"></span>BILLED TO</div><div style="padding-top:15px;font-size:13px;line-height:1.6;color:#3B2115">{customer_lines}</div></td>
+                <td class="invoice-half" width="50%" valign="top" style="padding-left:18px"><div style="font-size:11px;color:#3B2115;font-weight:800;letter-spacing:2px"><span style="display:inline-block;width:10px;height:19px;margin-right:8px;background:#A64F1C;vertical-align:-5px"></span>ORDER DETAILS</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;font-size:13px;line-height:1.75"><tr><td style="color:#6D5040">Order no.</td><td style="text-align:right;color:#3B2115;font-weight:700">#{escape(invoice_number)}</td></tr><tr><td style="color:#6D5040">Order date</td><td style="text-align:right;color:#3B2115">{escape(invoice_date)}</td></tr><tr><td style="color:#6D5040">Payment</td><td style="text-align:right;color:#3B2115">{payment_text}</td></tr><tr><td style="color:#6D5040">Shipping</td><td style="text-align:right;color:#3B2115">{shipping_text}</td></tr></table></td>
               </tr></table>
 
               <table role="presentation" class="invoice-table" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;border-collapse:collapse;font-size:13px">
-                <thead><tr style="background:#38586a;color:#ffffff"><th style="padding:11px 12px;text-align:left;font-size:10px;letter-spacing:2px">ITEM</th><th style="padding:11px 8px;text-align:center;font-size:10px;letter-spacing:2px">QTY</th><th style="padding:11px 8px;text-align:right;font-size:10px;letter-spacing:2px">PRICE</th><th style="padding:11px 12px 11px 8px;text-align:right;font-size:10px;letter-spacing:2px">TOTAL</th></tr></thead>
+                <thead><tr style="background:#3B2115;color:#ffffff"><th style="padding:11px 12px;text-align:left;font-size:10px;letter-spacing:2px">ITEM</th><th style="padding:11px 8px;text-align:center;font-size:10px;letter-spacing:2px">QTY</th><th style="padding:11px 8px;text-align:right;font-size:10px;letter-spacing:2px">PRICE</th><th style="padding:11px 12px 11px 8px;text-align:right;font-size:10px;letter-spacing:2px">TOTAL</th></tr></thead>
                 <tbody>{_invoice_item_rows_html(items)}</tbody>
               </table>
 
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px"><tr>
-                <td class="invoice-half" width="49%" valign="top" style="padding-right:18px"><div style="font-size:11px;color:#38586a;font-weight:800;letter-spacing:2px">NOTE</div><div style="padding-top:11px;font-size:12px;line-height:1.6;color:#71858d">Prices in UAE Dirhams (AED).<br>Payment received for this order.<br>Keep this email for your records.</div></td>
-                <td class="invoice-half invoice-summary" width="51%" valign="top" style="padding-left:18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px"><tr><td style="padding:5px 0;color:#71858d">Subtotal</td><td style="padding:5px 0;text-align:right;color:#304a54">{escape(totals["subtotal"].replace("AED ", ""))}</td></tr>{discount_row}<tr><td style="padding:5px 0;color:#71858d">Shipping</td><td style="padding:5px 0;text-align:right;color:#304a54">{escape(totals["shipping"].replace("AED ", ""))}</td></tr><tr><td style="padding:5px 0;color:#71858d">VAT (5%)</td><td style="padding:5px 0;text-align:right;color:#304a54">{escape(totals["vat"].replace("AED ", ""))}</td></tr></table></td>
+                <td class="invoice-half" width="49%" valign="top" style="padding-right:18px"><div style="font-size:11px;color:#3B2115;font-weight:800;letter-spacing:2px">NOTE</div><div style="padding-top:11px;font-size:12px;line-height:1.6;color:#6D5040">Prices in UAE Dirhams (AED).<br>Payment received for this order.<br>Keep this email for your records.</div></td>
+                <td class="invoice-half invoice-summary" width="51%" valign="top" style="padding-left:18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px"><tr><td style="padding:5px 0;color:#6D5040">Subtotal</td><td style="padding:5px 0;text-align:right;color:#3B2115">{escape(totals["subtotal"].replace("AED ", ""))}</td></tr>{discount_row}<tr><td style="padding:5px 0;color:#6D5040">Shipping</td><td style="padding:5px 0;text-align:right;color:#3B2115">{escape(totals["shipping"].replace("AED ", ""))}</td></tr><tr><td style="padding:5px 0;color:#6D5040">VAT (5%)</td><td style="padding:5px 0;text-align:right;color:#3B2115">{escape(totals["vat"].replace("AED ", ""))}</td></tr></table></td>
               </tr></table>
 
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:25px;border-radius:8px;background:#c8d5df"><tr><td style="padding:23px 19px;color:#38586a;font-size:15px;letter-spacing:.5px">TOTAL PAID</td><td style="padding:18px 19px;text-align:right;color:#38586a;white-space:nowrap"><span style="font-size:13px">AED </span><strong style="font-size:28px;letter-spacing:-.5px">{escape(totals["total"].replace("AED ", ""))}</strong></td></tr></table>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:25px;border-radius:8px;background:#c8d5df"><tr><td style="padding:23px 19px;color:#3B2115;font-size:15px;letter-spacing:.5px">TOTAL PAID</td><td style="padding:18px 19px;text-align:right;color:#3B2115;white-space:nowrap"><span style="font-size:13px">AED </span><strong style="font-size:28px;letter-spacing:-.5px">{escape(totals["total"].replace("AED ", ""))}</strong></td></tr></table>
 
-              <div style="padding-top:32px;font-size:11px;color:#38586a;font-weight:800;letter-spacing:2px"><span style="display:inline-block;width:10px;height:19px;margin-right:8px;background:#ff9000;vertical-align:-5px"></span>WHERE&apos;S MY ORDER?</div>
+              <div style="padding-top:32px;font-size:11px;color:#3B2115;font-weight:800;letter-spacing:2px"><span style="display:inline-block;width:10px;height:19px;margin-right:8px;background:#A64F1C;vertical-align:-5px"></span>WHERE&apos;S MY ORDER?</div>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:17px"><tr>{"".join(step_cells)}</tr></table>
 
               <div style="margin-top:34px;border-top:1px dashed #f0bd68"></div>
-              <div class="invoice-actions" style="padding-top:28px;text-align:center"><a href="{site_url}" style="display:inline-block;margin:0 2px;padding:11px 18px;border-radius:8px;background:#c8d5df;color:#38586a;font-size:12px;text-decoration:none">Buy More</a><a href="{escape(_site_url('/profile'))}" style="display:inline-block;margin:0 2px;padding:11px 18px;border-radius:8px;background:#c8d5df;color:#38586a;font-size:12px;text-decoration:none">My Account</a></div>
-               <div style="padding-top:25px;text-align:center;font-family:Georgia,serif;font-size:11px;color:#9aa7ae">Need a hand? Reply to this email or write to <a href="mailto:{brand_support_email}" style="color:#ff9000;text-decoration:none">{brand_support_email}</a> or call {brand_phone}</div>
+              <div class="invoice-actions" style="padding-top:28px;text-align:center"><a href="{site_url}" style="display:inline-block;margin:0 2px;padding:11px 18px;border-radius:8px;background:#c8d5df;color:#3B2115;font-size:12px;text-decoration:none">Buy More</a><a href="{escape(_site_url('/profile'))}" style="display:inline-block;margin:0 2px;padding:11px 18px;border-radius:8px;background:#c8d5df;color:#3B2115;font-size:12px;text-decoration:none">My Account</a></div>
+               <div style="padding-top:25px;text-align:center;font-family:Georgia,serif;font-size:11px;color:#9aa7ae">Need a hand? Reply to this email or write to <a href="mailto:{brand_support_email}" style="color:#A64F1C;text-decoration:none">{brand_support_email}</a> or call {brand_phone}</div>
             </td></tr>
-            <tr><td class="invoice-footer" style="padding:39px 30px 44px;background:#38586a;text-align:center"><div style="color:#ff9000;font-size:13px;font-weight:800;letter-spacing:3px">THANK YOU FOR SHOPPING</div><div style="padding-top:21px;font-size:12px"><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Help Centre</a><span style="color:#ffb65a;padding:0 5px">|</span><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Returns</a><span style="color:#ffb65a;padding:0 5px">|</span><a href="{invoice_url}" style="color:#ffffff;text-decoration:none">Track Order</a><span style="color:#ffb65a;padding:0 5px">|</span><a href="{escape(_site_url('/about'))}" style="color:#ffffff;text-decoration:none">Terms</a></div><div style="padding-top:19px;color:#d8e0e3;font-size:11px">{brand_name} · {brand_country}</div><div style="padding-top:7px;color:#d8e0e3;font-size:11px">{f'TRN {seller_vat} · ' if seller_vat_value else ''}<a href="{site_url}" style="color:#ffffff;text-decoration:none">Visit our website</a></div><div style="padding-top:8px;color:#b9c8ce;font-size:10px">This is a computer-generated invoice and does not require a signature.</div><div style="padding-top:6px;color:#b9c8ce;font-size:10px">You&apos;re receiving this email because you placed an order at {brand_name}.</div></td></tr>
+            <tr><td class="invoice-footer" style="padding:39px 30px 44px;background:#3B2115;text-align:center"><div style="color:#A64F1C;font-size:13px;font-weight:800;letter-spacing:3px">THANK YOU FOR SHOPPING</div><div style="padding-top:21px;font-size:12px"><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Help Centre</a><span style="color:#C8903C;padding:0 5px">|</span><a href="{escape(_site_url('/contact'))}" style="color:#ffffff;text-decoration:none">Returns</a><span style="color:#C8903C;padding:0 5px">|</span><a href="{invoice_url}" style="color:#ffffff;text-decoration:none">Track Order</a><span style="color:#C8903C;padding:0 5px">|</span><a href="{escape(_site_url('/about'))}" style="color:#ffffff;text-decoration:none">Terms</a></div><div style="padding-top:19px;color:#E2D0BD;font-size:11px">{brand_name} · {brand_country}</div><div style="padding-top:7px;color:#E2D0BD;font-size:11px">{f'TRN {seller_vat} · ' if seller_vat_value else ''}<a href="{site_url}" style="color:#ffffff;text-decoration:none">Visit our website</a></div><div style="padding-top:8px;color:#E2D0BD;font-size:10px">This is a computer-generated invoice and does not require a signature.</div><div style="padding-top:6px;color:#E2D0BD;font-size:10px">You&apos;re receiving this email because you placed an order at {brand_name}.</div></td></tr>
           </table>
           <div style="padding:16px 0 4px;text-align:center">{_social_links_html()}</div>
         </div>
@@ -904,7 +904,7 @@ def send_paid_invoice_email(order_id):
         number = _email_invoice_number(order)
         items = list(order.items.all())
         pdf = render_tax_invoice(order)
-        filename = f"LIFELINE-{_order_number(order)}-invoice.pdf"
+        filename = f"EASY-TIME-{_order_number(order)}-invoice.pdf"
         text_body = _invoice_email_text(order, name, number, items)
         html_body = _invoice_email_html(
             order,

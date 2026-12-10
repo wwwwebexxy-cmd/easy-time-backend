@@ -250,7 +250,7 @@ if EMAIL_PROVIDER == "mailtrap":
     )
     DEFAULT_FROM_EMAIL = os.getenv(
         "MAILTRAP_FROM_EMAIL",
-        os.getenv("DEFAULT_FROM_EMAIL", "no-reply@life-line.test"),
+        os.getenv("DEFAULT_FROM_EMAIL", "no-reply@easytime.test"),
     ).strip()
 else:
     EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com").strip()
@@ -261,7 +261,7 @@ else:
     EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
     DEFAULT_FROM_EMAIL = os.getenv(
         "DEFAULT_FROM_EMAIL",
-        EMAIL_HOST_USER or "no-reply@life-line.invalid",
+        EMAIL_HOST_USER or "no-reply@easytime.invalid",
     ).strip()
 
 if EMAIL_USE_TLS and EMAIL_USE_SSL:
@@ -371,12 +371,12 @@ if not (DEBUG or _IS_TESTING) and not SITE_URL.startswith("https://"):
 # Customer-facing brand details used by transactional emails and generated
 # invoices. Keep these values configurable so a future project can reuse the
 # application without inheriting the current site's identity.
-BRAND_NAME = os.getenv("BRAND_NAME", "Lifeline Medical Supplies").strip()
-BRAND_SHORT_NAME = os.getenv("BRAND_SHORT_NAME", "Lifeline").strip()
-BRAND_SUPPORT_EMAIL = os.getenv("BRAND_SUPPORT_EMAIL", "lifeandline@gmail.com").strip()
-BRAND_PHONE = os.getenv("BRAND_PHONE", "+971 56 263 7379").strip()
+BRAND_NAME = os.getenv("BRAND_NAME", "Easy Time Curtains & Blinds").strip()
+BRAND_SHORT_NAME = os.getenv("BRAND_SHORT_NAME", "Easy Time").strip()
+BRAND_SUPPORT_EMAIL = os.getenv("BRAND_SUPPORT_EMAIL", "easyhometex@gmail.com").strip()
+BRAND_PHONE = os.getenv("BRAND_PHONE", "+971 52 355 7002").strip()
 BRAND_COUNTRY = os.getenv("BRAND_COUNTRY", "United Arab Emirates").strip()
-BRAND_TAGLINE = os.getenv("BRAND_TAGLINE", "Medical Supplies").strip()
+BRAND_TAGLINE = os.getenv("BRAND_TAGLINE", "Made to measure, made for your home").strip()
 
 INVOICE_SELLER_NAME = os.getenv("INVOICE_SELLER_NAME", BRAND_NAME).strip()
 INVOICE_SELLER_ADDRESS = os.getenv("INVOICE_SELLER_ADDRESS", "").strip()

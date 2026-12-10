@@ -20,9 +20,9 @@ from .sku import resolve_order_item_sku
 
 
 PAGE_WIDTH, BASE_PAGE_HEIGHT = landscape(A6)
-ORANGE = HexColor("#ff9000")
+ORANGE = HexColor("#A64F1C")
 INK = HexColor("#111111")
-PACKAGE_LOGO_PATH = Path(__file__).with_name("assets") / "lifeline-medical-supplies-logo.jpeg"
+PACKAGE_LOGO_PATH = Path(__file__).with_name("assets") / "easy-time-wordmark.png"
 
 
 def _clean(value, fallback="—"):
@@ -173,10 +173,10 @@ def _draw_logo(pdf, x, y, width=72, height=62):
     pdf.rect(x + 15 * scale, y + 42 * scale, 17 * scale, 7 * scale, fill=1, stroke=0)
     pdf.setFillColor(HexColor("#4f6973"))
     pdf.setFont("Helvetica-Bold", 19 * scale)
-    pdf.drawString(x + 3 * scale, y + 22 * scale, "Lifeline")
+    pdf.drawString(x + 3 * scale, y + 22 * scale, "Easy Time")
     pdf.setFillColor(ORANGE)
     pdf.setFont("Helvetica", 6 * scale)
-    pdf.drawRightString(x + 73 * scale, y + 13 * scale, "Medical Supplies")
+    pdf.drawRightString(x + 73 * scale, y + 13 * scale, "Curtains & Blinds")
 
 
 def _draw_barcode(pdf, value, x, y, width_limit, height, bar_width=0.8, human=True):
@@ -328,7 +328,7 @@ def render_package_label(order):
     x = ship_to_column_right + 10
     y = _draw_section_header(pdf, "SHIP FROM", x, top - 17, 140)
     pdf.setFont("Helvetica", 8.5)
-    seller_name = str(getattr(settings, "INVOICE_SELLER_NAME", "Lifeline Medical Supplies") or "Lifeline Medical Supplies").strip()
+    seller_name = str(getattr(settings, "INVOICE_SELLER_NAME", "Easy Time Curtains & Blinds") or "Easy Time Curtains & Blinds").strip()
     seller_address = str(getattr(settings, "INVOICE_SELLER_ADDRESS", "") or "").strip()
     seller_city = str(getattr(settings, "INVOICE_SELLER_CITY", "") or "").strip()
     seller_country = str(getattr(settings, "INVOICE_SELLER_COUNTRY", "United Arab Emirates") or "United Arab Emirates").strip()
