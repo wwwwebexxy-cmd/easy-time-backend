@@ -793,6 +793,7 @@ def _trending_products():
 
     return (
         _homepage_product_queryset()
+        .filter(homepage_section__startswith=Product.HOMEPAGE_SECTION_TRENDING)
         .annotate(
             _recent_views=Coalesce(
                 Subquery(recent_views, output_field=IntegerField()),
@@ -823,14 +824,7 @@ def _trending_products():
                 + F("_sales_quantity") * Value(6)
             )
         )
-        .annotate(
-            _manual_priority=Case(
-            When(homepage_section__contains=Product.HOMEPAGE_SECTION_TRENDING, then=Value(1)),
-                default=Value(0),
-                output_field=IntegerField(),
-            )
-        )
-        .order_by("-_manual_priority", "-_trending_score", "-updated_at", "-id")[:TRENDING_PRODUCT_LIMIT]
+        .order_by("-_trending_score", "-updated_at", "-id")[:TRENDING_PRODUCT_LIMIT]
     )
 
 
@@ -924,95 +918,12 @@ def _recently_viewed_products(request):
     ).annotate(_recent_order=preserved_order).order_by("_recent_order")
 
 
-def _user_signal_product_ids(user):
-    ids = []
-    sources = (
-        ProductView.objects.filter(user=user).order_by("-created_at").values_list("product_id", flat=True)[:32],
-        Wishlist.objects.filter(user=user).values_list("variant__product_id", flat=True)[:32],
-        Cart.objects.filter(user=user).values_list("variant__product_id", flat=True)[:32],
-        OrderItem.objects.filter(
-            order__user=user,
-            order__payment_status="Paid",
-            order__status__in=("Pending", "Processing", "Shipped", "Delivered"),
-        ).values_list("product_id", flat=True)[:32],
-    )
-    for source in sources:
-        for product_id in source:
-            if product_id and product_id not in ids:
-                ids.append(product_id)
-            if len(ids) >= 64:
-                return ids
-    return ids
-
-
-def _just_for_you_products(request):
-    selected = list(
+def _just_for_you_products():
+    return (
         _homepage_product_queryset()
-        .filter(homepage_section__contains=Product.HOMEPAGE_SECTION_JUST_FOR_YOU)
+        .filter(homepage_section__startswith=Product.HOMEPAGE_SECTION_JUST_FOR_YOU)
         .order_by("-updated_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
     )
-    selected_ids = {product.id for product in selected}
-    signal_ids = []
-    if request.user and request.user.is_authenticated:
-        signal_ids = _user_signal_product_ids(request.user)
-
-    if signal_ids:
-        signal_products = Product.objects.filter(pk__in=signal_ids).values(
-            "category_id", "subcategory_id", "brand_id"
-        )
-        category_ids = set()
-        subcategory_ids = set()
-        brand_ids = set()
-        for signal in signal_products:
-            if signal["category_id"]:
-                category_ids.add(signal["category_id"])
-            if signal["subcategory_id"]:
-                subcategory_ids.add(signal["subcategory_id"])
-            if signal["brand_id"]:
-                brand_ids.add(signal["brand_id"])
-
-        related_filter = Q(pk__in=[])
-        score_parts = []
-        if category_ids:
-            related_filter |= Q(category_id__in=category_ids)
-            score_parts.append(("_category_match", category_ids, 2))
-        if subcategory_ids:
-            related_filter |= Q(subcategory_id__in=subcategory_ids)
-            score_parts.append(("_subcategory_match", subcategory_ids, 3))
-        if brand_ids:
-            related_filter |= Q(brand_id__in=brand_ids)
-            score_parts.append(("_brand_match", brand_ids, 3))
-
-        if score_parts:
-            related = _homepage_product_queryset().filter(related_filter).exclude(pk__in=signal_ids).exclude(pk__in=selected_ids)
-            score_annotations = {}
-            score_expression = Value(0)
-            for name, ids, weight in score_parts:
-                score_annotations[name] = Case(
-                    When(**{name.removeprefix("_").replace("_match", "_id") + "__in": ids}, then=Value(1)),
-                    default=Value(0),
-                    output_field=IntegerField(),
-                )
-                score_expression += F(name) * Value(weight)
-            related = related.annotate(**score_annotations).annotate(
-                _recommendation_score=score_expression
-            ).order_by("-_recommendation_score", "-updated_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
-            for product in related:
-                selected.append(product)
-                selected_ids.add(product.id)
-
-    # Guests and users without enough useful signals get real catalog
-    # fallbacks. The same product is never repeated inside this section.
-    for queryset in (_trending_products(), _best_seller_products(), _new_homepage_products()):
-        if len(selected) >= HOMEPAGE_PRODUCT_LIMIT:
-            break
-        for product in queryset:
-            if product.id not in selected_ids:
-                selected.append(product)
-                selected_ids.add(product.id)
-            if len(selected) >= HOMEPAGE_PRODUCT_LIMIT:
-                break
-    return selected[:HOMEPAGE_PRODUCT_LIMIT]
 
 
 def _homepage_brands():
@@ -1075,7 +986,7 @@ def homepage(request):
             "trending_now": _homepage_product_data(_trending_products(), request),
             "top_deals": _homepage_product_data(_top_deal_products(), request),
             "best_sellers": _homepage_product_data(_best_seller_products(), request),
-            "just_for_you": _homepage_product_data(_just_for_you_products(request), request),
+            "just_for_you": _homepage_product_data(_just_for_you_products(), request),
             "shop_by_brand": HomepageBrandSerializer(
                 _homepage_brands(),
                 many=True,
