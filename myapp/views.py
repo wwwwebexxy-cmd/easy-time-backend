@@ -525,6 +525,8 @@ def get_categories(request):  #NAVBAR IL ULLA CATOGARY DROPDOWN IL
 def category_products( request, category_id ):  #CATOGRY YILE PRODUCTS PAGE IL
 
     products = Product.objects.filter( category_id=category_id, is_active=True )
+    if request.GET.get("sort") == "new":
+        products = products.filter(created_at__gte=timezone.now() - timedelta(days=NEW_ARRIVALS_DAYS))
     return _paginate_public_products(request, products.order_by("-created_at"))
 
 
@@ -551,6 +553,8 @@ def get_products(request):
         return Response({"error": "Invalid category or subcategory"}, status=400)
     if sort not in (None, "", "price_low", "price_high", "new"):
         return Response({"error": "Invalid sort value"}, status=400)
+    if sort == "new":
+        products = products.filter(created_at__gte=timezone.now() - timedelta(days=NEW_ARRIVALS_DAYS))
 
     if category:
         products = products.filter(
@@ -687,7 +691,8 @@ def related_products(
 def new_arrivals(request):
 
     products = Product.objects.filter(
-        is_active=True
+        is_active=True,
+        created_at__gte=timezone.now() - timedelta(days=NEW_ARRIVALS_DAYS),
     ).order_by(
         "-created_at"
     )[:8]
@@ -703,7 +708,9 @@ def new_arrivals(request):
 
 
 HOMEPAGE_PRODUCT_LIMIT = 16
+TRENDING_PRODUCT_LIMIT = 30
 TRENDING_LOOKBACK_DAYS = 30
+NEW_ARRIVALS_DAYS = 10
 
 
 def _homepage_product_queryset(products=None):
@@ -816,7 +823,14 @@ def _trending_products():
                 + F("_sales_quantity") * Value(6)
             )
         )
-        .order_by("-_trending_score", "-updated_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
+        .annotate(
+            _manual_priority=Case(
+            When(homepage_section__contains=Product.HOMEPAGE_SECTION_TRENDING, then=Value(1)),
+                default=Value(0),
+                output_field=IntegerField(),
+            )
+        )
+        .order_by("-_manual_priority", "-_trending_score", "-updated_at", "-id")[:TRENDING_PRODUCT_LIMIT]
     )
 
 
@@ -865,7 +879,11 @@ def _best_seller_products():
 
 
 def _new_homepage_products():
-    return _homepage_product_queryset().order_by("-created_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
+    return (
+        _homepage_product_queryset()
+        .filter(created_at__gte=timezone.now() - timedelta(days=NEW_ARRIVALS_DAYS))
+        .order_by("-created_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
+    )
 
 
 def _request_ip(request):
@@ -928,8 +946,12 @@ def _user_signal_product_ids(user):
 
 
 def _just_for_you_products(request):
-    selected = []
-    selected_ids = set()
+    selected = list(
+        _homepage_product_queryset()
+        .filter(homepage_section__contains=Product.HOMEPAGE_SECTION_JUST_FOR_YOU)
+        .order_by("-updated_at", "-id")[:HOMEPAGE_PRODUCT_LIMIT]
+    )
+    selected_ids = {product.id for product in selected}
     signal_ids = []
     if request.user and request.user.is_authenticated:
         signal_ids = _user_signal_product_ids(request.user)
@@ -962,7 +984,7 @@ def _just_for_you_products(request):
             score_parts.append(("_brand_match", brand_ids, 3))
 
         if score_parts:
-            related = _homepage_product_queryset().filter(related_filter).exclude(pk__in=signal_ids)
+            related = _homepage_product_queryset().filter(related_filter).exclude(pk__in=signal_ids).exclude(pk__in=selected_ids)
             score_annotations = {}
             score_expression = Value(0)
             for name, ids, weight in score_parts:
@@ -1035,7 +1057,10 @@ def homepage(request):
 
     return Response(
         {
-            "limits": {"products_per_section": HOMEPAGE_PRODUCT_LIMIT},
+            "limits": {
+                "products_per_section": HOMEPAGE_PRODUCT_LIMIT,
+                "trending_products": TRENDING_PRODUCT_LIMIT,
+            },
             "hero_banners": HeroBannerSerializer(
                 HeroBanner.objects.filter(is_active=True).order_by("display_order"),
                 many=True,

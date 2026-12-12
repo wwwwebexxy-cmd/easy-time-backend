@@ -123,6 +123,38 @@ class AdminUserSerializer(serializers.ModelSerializer):
         return instance
 
 
+class HomepageSectionsField(serializers.Field):
+    """Accept multiple homepage placements and store them as a compact list."""
+
+    allowed_sections = {
+        Product.HOMEPAGE_SECTION_TRENDING,
+        Product.HOMEPAGE_SECTION_JUST_FOR_YOU,
+    }
+
+    def to_internal_value(self, data):
+        if data in (None, ""):
+            return ""
+        if isinstance(data, str):
+            values = data.split(",")
+        elif isinstance(data, list):
+            values = data
+        else:
+            raise serializers.ValidationError("Choose one or more homepage sections.")
+        normalized = []
+        for value in values:
+            value = str(value).strip()
+            if not value:
+                continue
+            if value not in self.allowed_sections:
+                raise serializers.ValidationError(f"Unknown homepage section: {value}.")
+            if value not in normalized:
+                normalized.append(value)
+        return ",".join(normalized)
+
+    def to_representation(self, value):
+        return [section for section in str(value or "").split(",") if section]
+
+
 class AdminProductSerializer(serializers.ModelSerializer):
     # The order in this list is the display order.  It is intentionally
     # separate from the read-only relationship payload so a dashboard cannot
@@ -134,6 +166,7 @@ class AdminProductSerializer(serializers.ModelSerializer):
         max_length=4,
     )
     manual_related_products = serializers.SerializerMethodField(read_only=True)
+    homepage_section = HomepageSectionsField(required=False)
 
     class Meta:
         model = Product
@@ -145,6 +178,7 @@ class AdminProductSerializer(serializers.ModelSerializer):
             "name",
             "description",
             "is_active",
+            "homepage_section",
             "created_at",
             "updated_at",
             "key_features",

@@ -2036,6 +2036,54 @@ class HomepageDiscoveryTests(TestCase):
         self.assertEqual(empty_response.status_code, 200)
         self.assertEqual(empty_response.data, [])
 
+    def test_new_arrivals_only_include_products_created_within_ten_days(self):
+        recent, _ = self.create_product("Recently added")
+        older, _ = self.create_product("Older catalog product")
+        Product.objects.filter(pk=older.pk).update(
+            created_at=timezone.now() - timedelta(days=11)
+        )
+
+        homepage = self.client.get("/homepage/")
+        self.assertEqual(homepage.status_code, 200, homepage.data)
+        self.assertEqual([item["id"] for item in homepage.data["new_arrivals"]], [recent.id])
+
+        shop = self.client.get("/products/", {"sort": "new"})
+        self.assertEqual(shop.status_code, 200, shop.data)
+        self.assertEqual([item["id"] for item in shop.data["results"]], [recent.id])
+
+        category_shop = self.client.get(
+            f"/category-products/{self.category.id}/", {"sort": "new"}
+        )
+        self.assertEqual(category_shop.status_code, 200, category_shop.data)
+        self.assertEqual([item["id"] for item in category_shop.data["results"]], [recent.id])
+
+        arrivals = self.client.get("/new-arrivals/")
+        self.assertEqual(arrivals.status_code, 200, arrivals.data)
+        self.assertEqual([item["id"] for item in arrivals.data], [recent.id])
+
+    def test_dashboard_placement_prioritizes_product_on_homepage(self):
+        from .super_admin_api import AdminProductSerializer
+
+        trending, _ = self.create_product("Manually trending")
+        personal, _ = self.create_product("Manually selected for you")
+        self.create_product("Automatically ranked")
+
+        for product, section in (
+            (trending, Product.HOMEPAGE_SECTION_TRENDING),
+            (personal, Product.HOMEPAGE_SECTION_JUST_FOR_YOU),
+        ):
+            serializer = AdminProductSerializer(
+                product, data={"homepage_section": section}, partial=True
+            )
+            self.assertTrue(serializer.is_valid(), serializer.errors)
+            serializer.save()
+            self.assertEqual(serializer.data["homepage_section"], [section])
+
+        homepage = self.client.get("/homepage/")
+        self.assertEqual(homepage.status_code, 200, homepage.data)
+        self.assertEqual(homepage.data["trending_now"][0]["id"], trending.id)
+        self.assertEqual(homepage.data["just_for_you"][0]["id"], personal.id)
+
     def test_homepage_serializes_active_product_highlights_and_omits_expired_countdowns(self):
         product, _ = self.create_product("Highlighted homepage product")
         ProductHighlight.objects.create(

@@ -248,6 +248,8 @@ class Region(models.Model):
 
 class Product(models.Model):
 
+    HOMEPAGE_SECTION_TRENDING = "trending_now"
+    HOMEPAGE_SECTION_JUST_FOR_YOU = "just_for_you"
     RELATED_PRODUCT_MODE_NONE = "none"
     RELATED_PRODUCT_MODE_MANUAL = "manual"
     RELATED_PRODUCT_MODE_AUTOMATIC = "automatic"
@@ -270,6 +272,11 @@ class Product(models.Model):
     name = models.CharField( max_length=200 )
     description = models.TextField()
     is_active = models.BooleanField(default=True)
+    homepage_section = models.CharField(
+        max_length=32,
+        blank=True,
+        default="",
+    )
     created_at = models.DateTimeField( auto_now_add=True )
     updated_at = models.DateTimeField( auto_now=True )
     key_features = models.TextField(blank=True, help_text="Enter key features separated by newlines")
