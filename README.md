@@ -9,6 +9,16 @@ service settings, use this start command:
 gunicorn myproject.wsgi:application
 ```
 
-The Django project package is `myproject`. Configure the production variables
-in `.env.example` through the Render environment settings before starting the
-service.
+The Django project package is `myproject`. In the Render service's Environment
+settings, configure these values for production (`DEBUG=False`):
+
+- `SECRET_KEY`: a unique, random value of at least 50 characters. Keep it secret
+  and stable across deployments. Do not use the placeholder in `.env.example`.
+- `ALLOWED_HOSTS`: the API hostname only, without `https://`.
+- `STOREFRONT_ORIGINS` and `SITE_URL`: the storefront's HTTPS origin.
+- `MEMCACHED_LOCATION`: the host and port of a reachable Memcached service.
+- `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, and `DB_PORT`: the production
+  MySQL connection details. `127.0.0.1` points to the Render instance itself.
+
+The remaining optional settings are listed in `.env.example`. Do not commit
+production secrets to the repository.
