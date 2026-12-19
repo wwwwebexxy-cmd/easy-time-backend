@@ -324,33 +324,13 @@ SECURE_HSTS_PRELOAD = not DEBUG
 DATA_UPLOAD_MAX_MEMORY_SIZE = int(os.getenv("DATA_UPLOAD_MAX_MEMORY_SIZE", str(10 * 1024 * 1024)))
 FILE_UPLOAD_MAX_MEMORY_SIZE = int(os.getenv("FILE_UPLOAD_MAX_MEMORY_SIZE", str(5 * 1024 * 1024)))
 
-# Throttling, token blacklisting, and abuse protections must use a shared
-# cache in production. LocMemCache is safe only for a single local process.
-if DEBUG or _IS_TESTING:
-    CACHES = {
-        "default": {
-            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-            "LOCATION": "backend-development-cache",
-        }
+# Temporary local cache. Counters are per process and reset on restart.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "backend-local-cache",
     }
-else:
-    MEMCACHED_LOCATION = os.getenv("MEMCACHED_LOCATION", "").strip()
-    if not MEMCACHED_LOCATION:
-        raise RuntimeError(
-            "MEMCACHED_LOCATION must be configured when DEBUG=False "
-            "(for example, 127.0.0.1:11211)."
-        )
-    CACHES = {
-        "default": {
-            "BACKEND": "django.core.cache.backends.memcached.PyMemcacheCache",
-            "LOCATION": MEMCACHED_LOCATION,
-            "OPTIONS": {
-                "no_delay": True,
-                "use_pooling": True,
-                "ignore_exc": False,
-            },
-        }
-    }
+}
 GLOBAL_RATE_LIMIT = int(os.getenv("GLOBAL_RATE_LIMIT", "300"))
 GLOBAL_RATE_WINDOW = int(os.getenv("GLOBAL_RATE_WINDOW", "60"))
 TRUSTED_PROXY_IPS = tuple(

@@ -2,8 +2,8 @@
 
 DRF throttles protect API views, but Django's session-based admin login does
 not pass through DRF. These controls therefore live at the middleware layer.
-Use a shared cache (Redis or Memcached) in multi-process production
-deployments; the local-memory backend is suitable only for development.
+The temporary local cache keeps counters within one process and resets on
+restart. Use a shared cache before running multiple production processes.
 """
 
 import hashlib
